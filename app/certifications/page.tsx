@@ -129,17 +129,17 @@ export default function CertificationsPage() {
               {certifications.map((cert, idx) => (
                 <div
                   key={idx}
-                  className="group bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg p-8 hover:shadow-lg transition-all"
+                    className="group rounded-lg border border-slate-200 bg-white p-5 transition-all hover:shadow-lg dark:border-slate-700 dark:bg-slate-800 sm:p-8"
                 >
-                  <div className="flex items-start justify-between mb-4">
-                    <div className="flex-1">
+                    <div className="mb-4 flex flex-col items-start gap-2 sm:flex-row sm:justify-between sm:gap-4">
+                      <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-3 mb-2">
-                        <Award className="w-5 h-5 text-amber-600" aria-hidden="true" />
-                        <h3 className="text-2xl font-bold text-slate-900 dark:text-white">{cert.name}</h3>
+                          <Award className="h-5 w-5 shrink-0 text-amber-600" aria-hidden="true" />
+                          <h3 className="text-xl font-bold text-slate-900 dark:text-white sm:text-2xl">{cert.name}</h3>
                       </div>
                       <p className="text-sm text-slate-600 dark:text-slate-400 mb-3">{cert.issuer}</p>
                     </div>
-                    <div className="flex items-center gap-2 bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-300 px-3 py-1 rounded-full text-xs font-semibold">
+                      <div className="flex shrink-0 items-center gap-2 rounded-full bg-green-100 px-3 py-1 text-xs font-semibold text-green-700 dark:bg-green-900/30 dark:text-green-300">
                       <CheckCircle2 className="w-4 h-4" />
                       Verified
                     </div>
