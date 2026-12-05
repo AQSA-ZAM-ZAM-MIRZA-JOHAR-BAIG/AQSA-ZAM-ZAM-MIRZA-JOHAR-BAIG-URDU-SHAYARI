@@ -2,7 +2,7 @@ import { Metadata } from 'next'
 import Link from 'next/link'
 
 export const metadata: Metadata = {
-  title: 'Urdu Shayari | Classic & Original Poetry',
+  title: 'Urdu Couplets in Three Languages',
   description:
     'Urdu Shayari by AQSA ZAM ZAM MIRZA JOHAR BAIG — ghazals & couplets by Ghalib, Iqbal, Faiz in Urdu script, Devanagari (Hindi), and English translation.',
   alternates: { canonical: 'https://aqsa-zam-zam-mirza-johar-baig-urdu.vercel.app/urdu-shayari' },
@@ -92,7 +92,9 @@ const shayariList = [
   },
 ]
 
-const categories = ['All', 'Love', 'Life', 'Sad', 'Motivational']
+const poets = shayariList.filter(({ poet }, index) =>
+  shayariList.findIndex((poem) => poem.poet === poet) === index,
+)
 
 const categoryColors: Record<string, string> = {
   Love: 'bg-rose-100 text-rose-700 dark:bg-rose-900/30 dark:text-rose-400',
@@ -176,24 +178,18 @@ export default function UrduShayari() {
           </p>
         </section>
 
-        {/* Category Filter (display only) */}
-        <div className="bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 sticky top-16 z-40">
-          <div className="max-w-5xl mx-auto px-4 py-3 flex gap-2 overflow-x-auto">
-            {categories.map((cat) => (
-              <button
-                key={cat}
-                className={`px-4 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-colors border ${
-                  cat === 'All'
-                    ? 'bg-blue-700 text-white border-blue-700'
-                    : 'bg-transparent text-slate-600 dark:text-slate-400 border-slate-300 dark:border-slate-600 hover:border-blue-500 hover:text-blue-700 dark:hover:text-amber-400'
-                }`}
-                aria-label={`Filter by ${cat}`}
-              >
-                {cat}
-              </button>
+        {/* Jump to a poet’s work */}
+        <nav aria-label="Poets" className="border-b border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
+          <ul className="mx-auto flex max-w-5xl flex-wrap gap-2 px-4 py-3">
+            {poets.map(({ poet, id }) => (
+              <li key={poet}>
+                <a href={`#${id}`} className="inline-block rounded-full border border-slate-300 px-4 py-2 text-sm font-semibold hover:border-blue-600 focus-visible:outline-2 dark:border-slate-700">
+                  {poet}
+                </a>
+              </li>
             ))}
-          </div>
-        </div>
+          </ul>
+        </nav>
 
         <div className="max-w-5xl mx-auto px-4 py-16">
           {/* Intro */}
@@ -207,8 +203,8 @@ export default function UrduShayari() {
             {shayariList.map((shayari) => (
               <article
                 key={shayari.id}
-                className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-700 overflow-hidden shadow-sm card-hover"
-                lang="mixed"
+                id={shayari.id}
+                className="scroll-mt-24 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-700 overflow-hidden shadow-sm card-hover"
                 aria-labelledby={`shayari-${shayari.id}-poet`}
               >
                 {/* Card Header */}
@@ -217,7 +213,6 @@ export default function UrduShayari() {
                     <p id={`shayari-${shayari.id}-poet`} className="font-bold text-slate-900 dark:text-white text-sm">
                       {shayari.poet}
                     </p>
-                    <p className="text-xs text-slate-400">Curated by AQSA ZAM ZAM MIRZA JOHAR BAIG</p>
                   </div>
                   <span className={`text-xs font-bold px-2.5 py-1 rounded-full ${categoryColors[shayari.category]}`}>
                     {shayari.category}

@@ -11,26 +11,6 @@ export const metadata: Metadata = {
   },
   description:
     'Official website and verified portfolio of AQSA ZAM ZAM MIRZA JOHAR BAIG (also known as Aqsa Zam Zam Mirza and Aqsa Mirza) — Software Developer, AI/ML specialist, and Urdu literature scholar.',
-  keywords: [
-    'AQSA ZAM ZAM MIRZA JOHAR BAIG',
-    'Aqsa Zam Zam Mirza Johar Baig',
-    'aqsa zam zam mirza johar baig',
-    'AQSA ZAM ZAM MIRZA',
-    'Aqsa Zam Zam Mirza',
-    'aqsa zam zam mirza',
-    'AQSA MIRZA',
-    'Aqsa Mirza',
-    'aqsa mirza',
-    'Aqsa Johar Baig',
-    'Software Developer Pune',
-    'Y.C. College',
-    'Y.C College',
-    'Yashwantrao College',
-    'Full Stack Developer',
-    'AI-ML Specialist',
-    'AWS Cloud Engineer',
-    'Urdu Shayari Aqsa Mirza',
-  ],
   authors: [{ name: 'AQSA ZAM ZAM MIRZA JOHAR BAIG', url: 'https://aqsa-zam-zam-mirza-johar-baig-urdu.vercel.app' }],
   creator: 'AQSA ZAM ZAM MIRZA JOHAR BAIG',
   publisher: 'AQSA ZAM ZAM MIRZA JOHAR BAIG',
@@ -65,9 +45,6 @@ export const metadata: Metadata = {
     description:
       'Explore projects in AI/ML, Full-Stack development, and Urdu Shayari by AQSA ZAM ZAM MIRZA JOHAR BAIG (Aqsa Mirza).',
     images: ['/profile.png'],
-  },
-  alternates: {
-    canonical: 'https://aqsa-zam-zam-mirza-johar-baig-urdu.vercel.app',
   },
 }
 

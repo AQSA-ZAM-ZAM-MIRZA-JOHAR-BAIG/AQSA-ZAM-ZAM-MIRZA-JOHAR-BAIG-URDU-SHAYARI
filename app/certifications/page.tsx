@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     'Professional Credentials',
   ],
   alternates: {
-    canonical: '',
+    canonical: '/certifications',
   },
 }
 

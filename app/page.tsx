@@ -4,11 +4,22 @@ import Image from 'next/image'
 import { Cpu, Code, Cloud, ChevronRight, MapPin, GraduationCap, Award } from 'lucide-react'
 
 export const metadata: Metadata = {
-  title: 'AQSA ZAM ZAM MIRZA JOHAR BAIG | Software Developer & AI-ML Enthusiast',
-  description:
-    'Portfolio of AQSA ZAM ZAM MIRZA JOHAR BAIG — AI/ML & Full-Stack Developer. CS student at Y.C. College (Yashwantrao Chavan College, Grade O Outstanding, Open Category).',
-  alternates: { canonical: 'https://aqsa-zam-zam-mirza-johar-baig-urdu.vercel.app' },
-}
+  title: { absolute: "Urdu Shayari Collection | Aqsa Zam Zam Mirza Johar Baig" },
+  description: "Explore Urdu poetry selected by Aqsa Mirza. Read couplets by Ghalib, Iqbal and Faiz in Urdu script, Devanagari and English translation.",
+  alternates: { canonical: "https://aqsa-zam-zam-mirza-johar-baig-urdu.vercel.app/" },
+  openGraph: {
+    title: "Urdu Shayari Collection | Aqsa Zam Zam Mirza Johar Baig",
+    description: "Explore Urdu poetry selected by Aqsa Mirza. Read couplets by Ghalib, Iqbal and Faiz in Urdu script, Devanagari and English translation.",
+    url: "https://aqsa-zam-zam-mirza-johar-baig-urdu.vercel.app/",
+    images: ["/profile.png"],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Urdu Shayari Collection | Aqsa Zam Zam Mirza Johar Baig",
+    description: "Explore Urdu poetry selected by Aqsa Mirza. Read couplets by Ghalib, Iqbal and Faiz in Urdu script, Devanagari and English translation.",
+    images: ["/profile.png"],
+  },
+};
 
 const stats = [
   { value: '15+', label: 'AWS Services', icon: '☁️' },
@@ -128,21 +139,13 @@ export default function Home() {
                 priority
               />
             </div>
-
-            {/* Name Tag */}
-            <div className="inline-flex items-center gap-2 bg-amber-500/15 border border-amber-500/30 text-amber-400 text-xs font-semibold px-4 py-1.5 rounded-full mb-6 tracking-widest uppercase">
-              <GraduationCap className="w-3.5 h-3.5" />
-              CS Undergraduate · AI & ML
-            </div>
-
             <h1 className="text-3xl sm:text-5xl md:text-6xl font-black text-white tracking-tight mb-5 leading-tight"
               style={{ fontFamily: "'Playfair Display', serif" }}>
-              AQSA ZAM ZAM<br />
-              <span className="text-amber-400">MIRZA JOHAR BAIG</span>
+              Urdu Shayari Collection
             </h1>
 
             <p className="text-lg md:text-xl text-blue-200 font-medium mb-4">
-              Software Developer &nbsp;·&nbsp; AI/ML Researcher &nbsp;·&nbsp; Cloud Engineer
+              Curated by Aqsa Zam Zam Mirza Johar Baig
             </p>
 
             <div className="flex items-center gap-1.5 text-slate-400 text-sm mb-10">
@@ -151,15 +154,15 @@ export default function Home() {
             </div>
 
             <p className="max-w-2xl text-slate-300 text-base md:text-lg leading-relaxed mb-10">
-              Welcome to the official portal of <strong className="text-white">AQSA ZAM ZAM MIRZA JOHAR BAIG</strong> — a Computer Science student specializing in Artificial Intelligence and Machine Learning. Building scalable full-stack applications and cloud-based distributed systems.
+              Read couplets by Ghalib, Iqbal and Faiz in Urdu script, Devanagari and English translation. Compare the versions line by line as you explore the collection.
             </p>
 
             <div className="flex flex-col sm:flex-row gap-4">
               <Link
-                href="/portfolio"
+                href="/urdu-shayari"
                 className="inline-flex items-center gap-2 px-7 py-3.5 bg-amber-500 hover:bg-amber-400 text-slate-900 font-bold rounded-lg transition-all shadow-lg hover:shadow-amber-500/25 hover:-translate-y-0.5"
               >
-                View Tech Portfolio
+                Read Urdu Shayari
                 <ChevronRight className="w-4 h-4" />
               </Link>
               <Link
